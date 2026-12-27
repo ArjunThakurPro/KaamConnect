@@ -1,0 +1,8 @@
+export function renderWorkerNavbar(name, worker, notificationCount = 0) {
+  const host = document.querySelector("#worker-navbar");
+  if (!host) return;
+  const status = worker?.availability_status || "offline";
+  host.innerHTML = `<button class="customer-menu-button" id="worker-menu-button" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="worker-nav-actions"><div class="language-switcher"><button type="button" data-language="en">English</button>  <button type="button" data-language="hi">हिन्दी</button></div><select id="worker-availability-nav" class="availability-select ${status}" aria-label="Availability"><option value="available" ${status === "available" ? "selected" : ""}>Available</option><option value="busy" ${status === "busy" ? "selected" : ""}>Busy</option><option value="offline" ${status === "offline" ? "selected" : ""}>Offline</option></select><button class="notification-bell" type="button" aria-label="Notifications" onclick="location.href='notifications.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span id="notification-count" ${notificationCount ? "" : "hidden"}>${notificationCount}</span></button><a class="customer-user" href="profile.html"><span class="customer-avatar">${String(name || "W").charAt(0).toUpperCase()}</span><span class="customer-name"></span></a></div>`;
+  host.querySelector(".customer-name").textContent = name || "Worker";
+  host.querySelector("#worker-menu-button").addEventListener("click", () => document.querySelector(".worker-shell")?.classList.toggle("menu-open"));
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Availability | Kaam Connect</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/worker.css">
+  </head>
+  <body data-worker-page="availability">
+    <div class="worker-shell">
+      <aside class="worker-sidebar" id="worker-sidebar"></aside>
+      <div class="worker-main">
+        <header class="worker-navbar" id="worker-navbar"></header>
+        <main class="worker-content">
+          <div class="worker-welcome">
+            <div><p class="eyebrow">Availability</p><h1>Working status</h1></div>
+          </div>
+          <section class="worker-panel">
+            <div class="availability-strip" id="availability-buttons">
+              <button type="button" class="availability-button available" data-status="available">AVAILABLE</button>
+              <button type="button" class="availability-button busy" data-status="busy">BUSY</button>
+              <button type="button" class="availability-button offline" data-status="offline">OFFLINE</button>
+            </div>
+          </section>
+          <section class="worker-panel availability-panel">
+            <h2>Weekly working hours</h2>
+            <p class="availability-help">Add hours to one or more days. Changes stay on this page until you save.</p>
+            <form id="availability-form" class="worker-form-grid">
+              <label>Days
+                <select id="availability-days" multiple aria-describedby="availability-days-help">
+                  <option value="1" selected>Monday</option>
+                  <option value="2">Tuesday</option>
+                  <option value="3">Wednesday</option>
+                  <option value="4">Thursday</option>
+                  <option value="5">Friday</option>
+                  <option value="6">Saturday</option>
+                  <option value="0">Sunday</option>
+                </select>
+                <span id="availability-days-help" class="availability-help">Use Ctrl (Windows) or Command (Mac) to select multiple days.</span>
+              </label>
+              <label>Schedule
+                <select id="availability-mode">
+                  <option value="open">Working hours</option>
+                  <option value="closed">Close selected days all day</option>
+                </select>
+              </label>
+              <label>Start time<input id="availability-start" type="time" value="09:00"></label>
+              <label>End time
+                <input id="availability-end" type="time" value="18:00">
+                <span class="availability-help">An end time earlier than the start time ends the next day.</span>
+              </label>
+              <div class="availability-form-actions">
+                <button id="availability-add" class="btn btn-primary" type="button">Add hours</button>
+              </div>
+            </form>
+            <p id="availability-validation" class="availability-validation" role="alert" aria-live="polite" hidden></p>
+            <div id="availability-list" class="job-list availability-list" aria-live="polite"></div>
+            <div class="availability-save-actions">
+              <button id="availability-save" class="btn btn-primary" type="button" disabled>Save changes</button>
+            </div>
+          </section>
+          <section class="worker-panel availability-panel">
+            <h2>Holidays</h2>
+            <p>Add dates when you will not accept bookings.</p>
+            <form id="holiday-form" class="worker-form-grid">
+              <label>Holiday date<input id="holiday-date" type="date" required></label>
+              <div class="availability-form-actions"><button class="btn btn-primary" type="submit">Add holiday</button></div>
+            </form>
+            <div id="holiday-list" class="job-list" style="margin-top:16px"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <nav class="worker-bottom-nav" aria-label="Mobile navigation">
+      <a href="dashboard.html">Home</a>
+      <a href="job-requests.html">Requests</a>
+      <a href="my-jobs.html">Jobs</a>
+      
+      <a href="profile.html">Profile</a>
+    </nav>
+    <script type="module" src="../../js/language-init.js"></script>
+  <script type="module" src="../../js/worker/availability.js"></script>
+  </body>
+</html>

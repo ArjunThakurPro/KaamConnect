@@ -1,0 +1,23 @@
+create index if not exists profiles_phone_idx on public.profiles(phone);
+create index if not exists user_roles_user_id_idx on public.user_roles(user_id);
+create index if not exists worker_profiles_user_id_idx on public.worker_profiles(user_id);
+create index if not exists worker_profiles_verification_idx on public.worker_profiles(verification_status);
+create index if not exists worker_services_worker_idx on public.worker_services(worker_id);
+create index if not exists worker_services_category_idx on public.worker_services(category_id);
+create index if not exists addresses_user_idx on public.addresses(user_id);
+create index if not exists worker_service_areas_worker_idx on public.worker_service_areas(worker_id);
+create index if not exists worker_availability_worker_idx on public.worker_availability(worker_id);
+create index if not exists bookings_customer_idx on public.bookings(customer_id);
+create index if not exists bookings_worker_idx on public.bookings(worker_id);
+create index if not exists bookings_status_idx on public.bookings(booking_status);
+create index if not exists bookings_schedule_idx on public.bookings(worker_id, scheduled_start, scheduled_end);
+create index if not exists booking_status_history_booking_idx on public.booking_status_history(booking_id);
+create index if not exists reviews_worker_idx on public.reviews(worker_id);
+create index if not exists favourites_customer_idx on public.favourites(customer_id);
+create index if not exists payments_booking_idx on public.payments(booking_id);
+create index if not exists worker_earnings_worker_idx on public.worker_earnings(worker_id);
+create index if not exists notifications_user_unread_idx on public.notifications(user_id, is_read);
+create index if not exists messages_conversation_created_idx on public.messages(conversation_id, created_at);
+create index if not exists complaints_status_idx on public.complaints(status);
+create index if not exists worker_verifications_worker_idx on public.worker_verifications(worker_id);
+

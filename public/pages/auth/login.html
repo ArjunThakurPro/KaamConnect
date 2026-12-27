@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | Kaam Connect</title>
+    <link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/auth.css">
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout auth-layout-login">
+      <section class="auth-intro"><a class="brand" href="../../index.html"><span class="brand-mark">KC</span><span><span class="brand-kaam">Kaam</span> <span class="brand-connect">Connect</span></span></a><h1>Welcome back</h1><p>Log in to find workers or manage your work.</p></section>
+      <section class="auth-card">
+        <div class="auth-card-top"><a class="auth-back" href="../../index.html">← Home</a><div class="auth-language"><button type="button" data-language="en">English</button><button type="button" data-language="hi">हिन्दी</button></div></div>
+        <h2>Log in</h2>
+        <form id="login-form" novalidate>
+          <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required><small class="field-error" data-error="email"></small></div>
+          <div class="form-field"><label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" data-password-toggle="password">Show</button></div><small class="field-error" data-error="password"></small></div>
+          <div class="auth-options"><a href="forgot-password.html">Forgot password?</a></div>
+          <button class="btn btn-primary auth-submit" type="submit">Log in</button>
+          <p class="auth-message" id="login-message" role="alert"></p>
+        </form>
+        <p class="auth-switch">New to Kaam Connect? <a href="register.html">Create an account</a></p>
+      </section>
+    </main>
+    <script type="module" src="../../js/language-init.js"></script>
+  <script type="module" src="../../js/auth/login.js"></script>
+  </body>
+</html>

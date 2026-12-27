@@ -1,0 +1,15 @@
+.btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 0; border-radius: var(--radius-sm); font-weight: 700; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { color: #fff; background: var(--color-primary); box-shadow: 0 8px 18px rgba(22,72,216,.16); }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-secondary { color: #fff; background: var(--color-secondary); }
+.btn-secondary:hover { background: #e65f00; }
+.icon-button { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; background: #fff; color: var(--color-heading); font-size: 1.5rem; }
+.site-footer { margin-top: 0; background: #0F172A; color: #CBD5E1; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(4,1fr); gap: 36px; padding: 48px 0 34px; }
+.footer-brand .brand-kaam { color: #93B4FF; }.footer-brand .brand-connect { color: #FDBA74; }
+.footer-brand p { max-width: 280px; margin-top: 14px; color: #94A3B8; }
+.footer-column h3 { margin-bottom: 14px; color: #fff; font-family: var(--font-body); font-size: .9rem; }
+.footer-column a { min-height: 36px; display: flex; align-items: center; color: #CBD5E1; font-size: .88rem; }
+.footer-column a:hover { color: #fff; }
+.footer-bottom { min-height: 64px; display: flex; align-items:center; border-top:1px solid #334155; color:#94A3B8; font-size:.82rem; }

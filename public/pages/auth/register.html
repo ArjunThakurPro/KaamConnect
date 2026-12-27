@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | Kaam Connect</title>
+    <link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/auth.css">
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-intro"><a class="brand" href="../../index.html"><span class="brand-mark">KC</span><span><span class="brand-kaam">Kaam</span> <span class="brand-connect">Connect</span></span></a><h1>Create your account</h1><p>Choose how you want to use Kaam Connect.</p></section>
+      <section class="auth-card">
+        <div class="auth-card-top"><a class="auth-back" href="../../index.html">← Home</a><div class="auth-language"><button type="button" data-language="en">English</button><button type="button" data-language="hi">हिन्दी</button></div></div>
+        <h2>Join Kaam Connect</h2>
+        <div class="role-options" role="radiogroup" aria-label="Account type">
+          <button type="button" class="role-option active" data-role="customer" role="radio" aria-checked="true"><strong>Customer</strong><span>I want to hire a worker</span></button>
+          <button type="button" class="role-option" data-role="worker" role="radio" aria-checked="false"><strong>Worker</strong><span>I want to find work</span></button>
+        </div>
+        <form id="register-form" novalidate>
+          <div class="form-field"><label for="full-name">Full name</label><input id="full-name" name="fullName" autocomplete="name" required><small class="field-error" data-error="fullName"></small></div>
+          <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required><small class="field-error" data-error="email"></small></div>
+          <div class="form-field"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9876543210" required><small class="field-error" data-error="mobile"></small></div>
+          <div class="form-field"><label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="new-password" required><button type="button" class="password-toggle" data-password-toggle="password">Show</button></div><div class="password-strength" id="password-strength"><span></span><span></span><span></span><span></span></div><small class="field-error" data-error="password"></small></div>
+          <div class="form-field"><label for="confirm-password">Confirm password</label><div class="password-field"><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required><button type="button" class="password-toggle" data-password-toggle="confirm-password">Show</button></div><small class="field-error" data-error="confirmPassword"></small></div>
+          <label class="check-field"><input id="terms" name="terms" type="checkbox"><span>I agree to the <a href="../terms.html">Terms</a> and <a href="../privacy-policy.html">Privacy Policy</a></span></label><small class="field-error" data-error="terms"></small>
+          <button class="btn btn-primary auth-submit" type="submit">Create account</button>
+          <p class="auth-message" id="register-message" role="alert"></p>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </section>
+    </main>
+    <script type="module" src="../../js/language-init.js"></script>
+  <script type="module" src="../../js/auth/register.js"></script>
+  </body>
+</html>

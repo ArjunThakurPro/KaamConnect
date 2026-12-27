@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Check the Kaam Connect connection to Supabase.">
+    <title>Database Connection Test | Kaam Connect</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+      body { background: #f5f7fb; }
+      main { width: min(100% - 2rem, 58rem); margin: 3rem auto; }
+      .connection-card {
+        overflow: hidden;
+        border: 1px solid #e4e7ec;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgb(16 24 40 / 7%);
+      }
+      .page-heading, .section { padding: 1.5rem 1.75rem; }
+      .page-heading { border-bottom: 1px solid #eaecf0; }
+      h1 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 4vw, 2rem); }
+      h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+      .intro, .muted { color: #667085; }
+      .intro { margin: 0; }
+      .status-list { display: grid; gap: .8rem; margin: 0; }
+      .status {
+        display: flex;
+        align-items: flex-start;
+        gap: .75rem;
+        padding: .9rem 1rem;
+        border: 1px solid #eaecf0;
+        border-radius: 9px;
+      }
+      .status-indicator {
+        flex: 0 0 .7rem;
+        width: .7rem;
+        height: .7rem;
+        margin-top: .35rem;
+        border-radius: 50%;
+        background: #98a2b3;
+      }
+      .status-message { overflow-wrap: anywhere; }
+      .status-success { color: #067647; background: #ecfdf3; border-color: #abefc6; }
+      .status-success .status-indicator { background: #12b76a; }
+      .status-error { color: #b42318; background: #fef3f2; border-color: #fecdca; }
+      .status-error .status-indicator { background: #f04438; }
+      .status-loading { color: #344054; background: #f9fafb; }
+      .status-loading .status-indicator { background: #155eef; animation: pulse 1s infinite alternate; }
+      @keyframes pulse { to { opacity: .3; } }
+      .section + .section { border-top: 1px solid #eaecf0; }
+      .category-summary { margin: -.5rem 0 1rem; color: #475467; }
+      .table-wrap { overflow-x: auto; border: 1px solid #eaecf0; border-radius: 8px; }
+      table { width: 100%; border-collapse: collapse; text-align: left; }
+      th, td { padding: .8rem 1rem; border-bottom: 1px solid #eaecf0; }
+      th { color: #475467; background: #f9fafb; font-size: .85rem; }
+      tbody tr:last-child td { border-bottom: 0; }
+      .empty-state { padding: 1.25rem; color: #667085; text-align: center; }
+      .actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .back-link { color: #475467; text-decoration: none; }
+      .retry-button {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .7rem 1rem;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        background: #155eef;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .retry-button:hover:not(:disabled) { background: #004eeb; }
+      .retry-button:disabled { cursor: wait; opacity: .7; }
+      .spinner {
+        display: none;
+        width: .85rem;
+        height: .85rem;
+        border: 2px solid rgb(255 255 255 / 45%);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin .7s linear infinite;
+      }
+      .retry-button:disabled .spinner { display: inline-block; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (max-width: 520px) {
+        main { width: min(100% - 1rem, 58rem); margin: 1rem auto; }
+        .page-heading, .section { padding: 1.1rem; }
+        .actions { align-items: stretch; flex-direction: column; }
+        .retry-button { justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="connection-card">
+        <header class="page-heading">
+          <h1>Supabase connection test</h1>
+          <p class="intro">Check that Kaam Connect can reach the database and load its active service categories.</p>
+        </header>
+        <section class="section" aria-labelledby="checks-heading">
+          <h2 id="checks-heading">Connection checks</h2>
+          <div class="status-list" aria-live="polite">
+            <div class="status status-loading" id="client-status">
+              <span class="status-indicator"></span><span class="status-message">Initializing Supabase client...</span>
+            </div>
+            <div class="status status-loading" id="database-status">
+              <span class="status-indicator"></span><span class="status-message">Waiting for database check...</span>
+            </div>
+            <div class="status status-loading" id="categories-status">
+              <span class="status-indicator"></span><span class="status-message">Waiting for category check...</span>
+            </div>
+            <div class="status status-loading" id="auth-status">
+              <span class="status-indicator"></span><span class="status-message">Waiting for authentication check...</span>
+            </div>
+          </div>
+        </section>
+        <section class="section" aria-labelledby="categories-heading">
+          <h2 id="categories-heading">Active service categories</h2>
+          <p class="category-summary">Total categories: <strong id="category-total" aria-live="polite">—</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Icon</th></tr></thead>
+              <tbody id="category-rows"><tr><td class="empty-state" colspan="3">Categories will appear after the database check.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <footer class="section actions">
+          <a class="back-link" href="index.html">Back to Kaam Connect</a>
+          <button class="retry-button" id="retry-connection" type="button">
+            <span class="spinner" aria-hidden="true"></span><span class="button-label">Retry connection</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+    <script type="module" src="js/language-init.js"></script>
+  <script type="module" src="js/test-connection.js"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service areas | Kaam Connect</title>
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/worker.css">
+  <link rel="stylesheet" href="../../css/location.css">
+</head>
+<body data-worker-page="areas">
+  <div class="worker-shell">
+    <aside class="worker-sidebar" id="worker-sidebar"></aside>
+    <div class="worker-main">
+      <header class="worker-navbar" id="worker-navbar"></header>
+      <main class="worker-content">
+        <div class="worker-welcome">
+          <div><p class="eyebrow">Coverage</p><h1 data-i18n="workerArea.title">Service areas</h1></div>
+        </div>
+        <section class="worker-panel area-picker">
+          <div class="area-location-options">
+            <button class="area-option-button" id="use-current-location" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/><path d="M12 1v2m0 14v2m11-9h-2M3 10H1"/></svg>
+              <span><strong data-i18n="workerArea.current">Use My Current Location</strong><small data-i18n="workerArea.currentHelp">Use GPS to place your service-area centre.</small></span>
+            </button>
+            <button class="area-option-button" id="select-map-location" type="button" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>
+              <span><strong data-i18n="workerArea.selectMap">Select Location on Map</strong><small data-i18n="workerArea.selectMapHelp">Choose a suitable public service-area centre.</small></span>
+            </button>
+          </div>
+          <p class="area-privacy-note" data-i18n="workerArea.privacy">Choose a suitable public service-area centre, not your home address. Your location is saved only after you confirm and save.</p>
+          <form id="area-search-form" class="area-search-form" role="search">
+            <label class="sr-only" for="area-search" data-i18n="workerArea.search">Search city, locality or pincode</label>
+            <input id="area-search" type="search" autocomplete="off" placeholder="Search city, locality or pincode" data-i18n-placeholder="workerArea.search">
+            <button class="btn" type="submit" data-i18n="workerArea.searchButton">Search</button>
+          </form>
+          <div id="area-search-results" class="area-search-results" role="list"></div>
+          <p id="area-map-status" class="area-map-status" role="status" aria-live="polite"></p>
+          <div class="area-map-frame">
+            <div id="worker-area-map" class="worker-area-map" aria-label="Map for choosing a service-area centre"></div>
+            <div class="area-map-loading" id="area-map-loading" role="status"><span class="area-map-spinner"></span><span data-i18n="workerArea.mapLoading">Loading map…</span></div>
+            <div class="area-map-failure" id="area-map-failure" hidden><span data-i18n="workerArea.mapFailure">The map could not load. Check your connection and try again.</span><button id="retry-area-map" class="btn" type="button" data-i18n="workerArea.retry">Retry map</button></div>
+          </div>
+          <div class="area-selection-summary" id="area-selection-summary" aria-live="polite" data-i18n="workerArea.noSelection">No location selected yet.</div>
+          <button class="btn area-confirm-button" id="confirm-area-location" type="button" disabled data-i18n="workerArea.confirm">Confirm Location</button>
+          <form id="area-form" class="worker-form-grid">
+            <label><span data-i18n="workerArea.city">City</span><input id="area-city" name="city" value="Mathura" autocomplete="address-level2" required></label>
+            <label><span data-i18n="workerArea.locality">Locality</span><input id="area-locality" name="locality" autocomplete="address-level3" required></label>
+            <label><span data-i18n="workerArea.pincode">Pincode</span><input id="area-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" minlength="6" maxlength="6" pattern="[1-9][0-9]{5}" required></label>
+            <label><span data-i18n="workerArea.latitude">Latitude</span><input id="area-latitude" name="latitude" inputmode="decimal" readonly></label>
+            <label><span data-i18n="workerArea.longitude">Longitude</span><input id="area-longitude" name="longitude" inputmode="decimal" readonly></label>
+            <label class="area-radius-field"><span data-i18n="workerArea.radius">Service radius</span><input id="area-radius" type="range" min="1" max="50" step="1" value="10"><strong id="area-radius-label">10 km</strong></label>
+            <p id="area-accuracy" class="area-accuracy" hidden></p>
+            <p class="radius-help" data-i18n="workerArea.radiusHelp">Customers within this distance can find your services.</p>
+            <div class="area-form-actions">
+              <button class="btn" id="view-area-coverage" type="button" data-i18n="workerArea.coverage">View Coverage</button>
+              <button class="btn btn-primary" id="save-area" type="submit" disabled data-i18n="workerArea.save">Save Working Area</button>
+            </div>
+          </form>
+        </section>
+        <section class="worker-panel" style="margin-top:16px">
+          <h2 data-i18n="workerArea.saved">Working areas</h2>
+          <div id="area-list" class="job-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <nav class="worker-bottom-nav" aria-label="Mobile navigation"><a href="dashboard.html">Home</a><a href="job-requests.html">Requests</a><a href="my-jobs.html">Jobs</a><a href="profile.html">Profile</a></nav>
+  <script type="module" src="../../js/language-init.js"></script>
+  <script type="module" src="../../js/worker/service-areas.js"></script>
+</body>
+</html>

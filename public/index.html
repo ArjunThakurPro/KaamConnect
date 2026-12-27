@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1648D8">
+    <meta name="description" content="Find skilled local workers near you with Kaam Connect.">
+    <title>Kaam Connect | Find trusted local workers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/location.css">
+  </head>
+  <body data-page="home">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1><span data-i18n="hero.titleStart">Find Skilled Workers</span> <span data-i18n="hero.titleEnd">Near You.</span></h1>
+            <p data-i18n="hero.description">From electricians to plumbers, find skilled local professionals for your everyday needs.</p>
+
+            <form class="hero-search" id="worker-search-form" role="search">
+              <button class="location-trigger" type="button" id="hero-location-trigger" aria-haspopup="dialog">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span id="hero-location-label">Mathura</span>
+                <svg class="location-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+              <div class="search-field">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <label class="sr-only" for="service-search" data-i18n="hero.searchLabel">What service do you need?</label>
+                <input id="service-search" type="search" autocomplete="off" placeholder="What service do you need?" data-i18n-placeholder="hero.searchPlaceholder" aria-autocomplete="list" aria-controls="search-suggestions">
+              </div>
+              <button class="btn btn-primary hero-search-button" type="submit" data-i18n="hero.findWorkers">Find Workers</button>
+              <div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div>
+            </form>
+
+            <div class="popular-searches">
+              <span data-i18n="hero.popular">Popular:</span>
+              <button type="button" data-category-name="Electrician" data-i18n="categories.electrician">Electrician</button>
+              <button type="button" data-category-name="Plumber" data-i18n="categories.plumber">Plumber</button>
+              <button type="button" data-category-name="Carpenter" data-i18n="categories.carpenter">Carpenter</button>
+              <button type="button" data-category-name="AC Technician" data-i18n="categories.acTechnician">AC Repair</button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Indian skilled workers">
+            <div class="hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85" alt="Professional Indian construction and skilled workers on a worksite" width="1200" height="900" fetchpriority="high" decoding="async">
+            </div>
+            <div class="hero-trust-card">
+              <span class="trust-icon" aria-hidden="true">✓</span>
+              <div><strong data-i18n="hero.localTitle">Local service professionals</strong><small data-i18n="hero.localText">Find help close to home</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories-section section" id="services">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="categories.eyebrow">Services</p>
+              <h2 data-i18n="categories.title">What service do you need?</h2>
+            </div>
+            <button class="text-button" id="view-all-services" type="button" data-i18n="categories.viewAll">View All Services</button>
+          </div>
+          <div class="category-grid" id="category-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="how-section section" id="how-it-works">
+        <div class="container">
+          <div class="section-heading section-heading-centered">
+            <p class="eyebrow" data-i18n="how.eyebrow">Simple process</p>
+            <h2 data-i18n="how.title">How It Works</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">1</span><div class="step-icon">⌕</div><h3 data-i18n="how.step1Title">Choose a Service</h3><p data-i18n="how.step1Text">Select the service you need.</p></article>
+            <article class="step-card"><span class="step-number">2</span><div class="step-icon">♙</div><h3 data-i18n="how.step2Title">Find a Worker</h3><p data-i18n="how.step2Text">Compare available local professionals.</p></article>
+            <article class="step-card"><span class="step-number">3</span><div class="step-icon">✓</div><h3 data-i18n="how.step3Title">Book and Relax</h3><p data-i18n="how.step3Text">Choose a suitable time and request a booking.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section section">
+        <div class="container">
+          <div class="section-heading section-heading-centered">
+            <p class="eyebrow" data-i18n="why.eyebrow">Why Kaam Connect</p>
+            <h2 data-i18n="why.title">A simpler way to get work done</h2>
+          </div>
+          <div class="why-grid">
+            <article class="why-card"><div class="why-icon">⌖</div><h3 data-i18n="why.localTitle">Local Professionals</h3><p data-i18n="why.localText">Search for workers based on the area you select.</p></article>
+            <article class="why-card"><div class="why-icon">₹</div><h3 data-i18n="why.priceTitle">Transparent Service Prices</h3><p data-i18n="why.priceText">View service prices shown by registered workers.</p></article>
+            <article class="why-card"><div class="why-icon">▣</div><h3 data-i18n="why.bookingTitle">Simple Booking</h3><p data-i18n="why.bookingText">Choose a worker and request a booking in one place.</p></article>
+            <article class="why-card"><div class="why-icon">★</div><h3 data-i18n="why.reviewTitle">Customer Reviews</h3><p data-i18n="why.reviewText">Read ratings and reviews shared for completed work.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="worker-banner section">
+        <div class="container">
+          <div class="worker-banner-inner">
+            <div class="worker-banner-copy">
+              <p class="eyebrow" data-i18n="worker.eyebrow">For professionals</p>
+              <h2 data-i18n="worker.title">Have a Skill? Start Earning.</h2>
+              <p data-i18n="worker.description">Join Kaam Connect and reach customers in your area.</p>
+              <a class="btn btn-secondary" href="pages/worker/registration.html" data-i18n="worker.register">Register as a Worker</a>
+              <small data-i18n="worker.development">Worker registration is currently available as an in-progress page.</small>
+            </div>
+            <div class="worker-banner-image">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=85" alt="Indian professional working with a tablet" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <div class="location-modal-backdrop" id="location-modal-backdrop" hidden></div>
+    <section class="location-modal" id="location-modal" role="dialog" aria-modal="true" aria-labelledby="location-modal-title" hidden>
+      <div class="location-modal-header"><h2 id="location-modal-title" data-i18n="location.title">Choose Location</h2><button type="button" class="icon-button" id="close-location-modal" aria-label="Close">×</button></div>
+      <form id="location-form">
+        <button type="button" class="location-current" id="use-current-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="location.current">Use current location</span></button>
+        <p class="location-status" id="location-status" role="status"></p>
+        <label for="location-search">Search city, locality or pincode</label>
+        <div class="location-search-form"><input id="location-search" type="search" autocomplete="off" placeholder="Search city, locality or pincode"><button id="location-search-submit" type="button" class="btn">Search</button></div>
+        <div id="location-search-results" class="location-search-results"></div>
+        <div class="location-map-frame"><div id="location-map" class="location-map" aria-label="Interactive location map"></div><div id="location-map-loading" class="location-map-overlay"><span class="location-map-spinner"></span><span>Loading map…</span></div><div id="location-map-failure" class="location-map-overlay" hidden><span>Map tiles could not load.</span><button id="location-map-retry" class="btn" type="button">Retry map</button></div></div>
+        <div class="quick-location-list" aria-label="Quick Mathura locations">
+          <button type="button" data-location-quick="Krishna Nagar">Krishna Nagar</button>
+          <button type="button" data-location-quick="Dampier Nagar">Dampier Nagar</button>
+          <button type="button" data-location-quick="Govardhan Road">Govardhan Road</button>
+          <button type="button" data-location-quick="Highway">Highway</button>
+          <button type="button" data-location-quick="Civil Lines">Civil Lines</button>
+          <button type="button" data-location-quick="Vrindavan">Vrindavan</button>
+          <button type="button" data-location-quick="Chhata">Chhata</button>
+        </div>
+        <div id="saved-location-list" class="saved-location-list"></div>
+        <label for="location-address-line">House number and street</label>
+        <input id="location-address-line" name="addressLine" autocomplete="street-address">
+        <label for="location-city" data-i18n="location.city">City</label>
+        <input id="location-city" name="city" value="Mathura" autocomplete="address-level2">
+        <label for="location-locality" data-i18n="location.locality">Locality</label>
+        <input id="location-locality" name="locality" placeholder="Locality" autocomplete="address-level3">
+        <label for="location-district">District</label>
+        <input id="location-district" name="district">
+        <label for="location-state">State</label>
+        <input id="location-state" name="state" value="Uttar Pradesh">
+        <label for="location-pincode" data-i18n="location.pincode">Six-digit pincode</label>
+        <input id="location-pincode" name="pincode" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="281001">
+        <div class="recent-location" id="recent-location" hidden></div>
+        <button class="btn btn-primary location-save" type="submit" data-i18n="location.save">Save location</button>
+      </form>
+    </section>
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation" id="mobile-bottom-nav"></nav>
+
+    <script type="module" src="js/language-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+  </body>
+</html>

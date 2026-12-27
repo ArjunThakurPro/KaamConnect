@@ -1,0 +1,5 @@
+# Route API requests to the corresponding Netlify Function.
+/api/*  /.netlify/functions/:splat  200
+
+# Serve the custom not-found page for unmatched routes.
+/*  /404.html  404

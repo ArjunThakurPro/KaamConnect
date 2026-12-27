@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request a service | Kaam Connect</title><link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/customer.css"></head>
+  <body data-customer-page="bookings">
+    <div class="customer-shell">
+      <aside class="customer-sidebar" id="customer-sidebar"></aside>
+      <div class="customer-main">
+        <header class="customer-navbar" id="customer-navbar"></header>
+        <main class="customer-content">
+          <header class="dashboard-section-heading"><div><p class="eyebrow">New booking</p><h1>Request a service</h1></div></header>
+          <section class="booking-form-layout">
+            <article class="booking-summary" id="booking-worker-summary"></article>
+            <form id="booking-form" class="booking-form">
+              <div class="booking-progress" aria-label="Booking progress">
+                <span class="active" data-step-indicator="1">1. Service</span>
+                <span data-step-indicator="2">2. Problem</span>
+                <span data-step-indicator="3">3. Address & time</span>
+                <span data-step-indicator="4">4. Review</span>
+              </div>
+
+              <section class="booking-step active" data-step="1">
+                <h2>Select a service</h2>
+                <div id="booking-services" class="booking-service-list"></div>
+              </section>
+
+              <section class="booking-step" data-step="2" hidden>
+                <h2>Describe the problem</h2>
+                <label>Problem description <textarea id="booking-problem" name="problem" rows="5" minlength="10" maxlength="1000" required placeholder="Example: My ceiling fan is making noise and running slowly."></textarea></label>
+                <small id="problem-count">0 / 1000</small>
+                <label>Additional instructions <textarea id="booking-instructions" name="instructions" rows="3" maxlength="500" placeholder="Entry details, equipment, or other instructions"></textarea></label>
+                <label>Optional problem photographs <input id="booking-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+                <small>Up to 5 MB per image. JPEG, PNG or WebP.</small>
+              </section>
+
+              <section class="booking-step" data-step="3" hidden>
+                <h2>Select address and time</h2>
+                <div class="booking-address-header"><label>Service address <select id="booking-address" name="address" required></select></label><button type="button" id="add-address" class="btn">Add address</button></div>
+                <div class="booking-form-grid">
+                  <label class="booking-date-field">Choose a booking date <input id="booking-date" name="date" type="date" required aria-describedby="booking-date-help"><small id="booking-date-help">Times are shown in India Standard Time.</small></label>
+                  <label>Estimated duration <select id="booking-duration" name="duration"><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select></label>
+                </div>
+                <div id="booking-slots" class="booking-slot-grid" aria-live="polite"></div>
+              </section>
+
+              <section class="booking-step" data-step="4" hidden>
+                <h2>Review and confirm</h2>
+                <div id="booking-review" class="booking-review"></div>
+              </section>
+
+              <div class="booking-actions">
+                <button type="button" id="booking-back" class="btn" hidden>Back</button>
+                <button type="button" id="booking-next" class="btn btn-primary">Continue</button>
+                <button type="submit" id="confirm-booking" class="btn btn-primary" disabled hidden>Confirm booking</button>
+              </div>
+              <p id="booking-message" role="status"></p>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+    <nav class="customer-bottom-nav"><a href="dashboard.html">Home</a><a href="search-workers.html">Search</a><a class="active" href="my-bookings.html">Bookings</a><a href="favourites.html">Favourites</a><a href="profile.html">Profile</a></nav>
+    <script type="module" src="../../js/language-init.js"></script>
+  <script type="module" src="../../js/customer/booking.js"></script>
+  </body>
+</html>

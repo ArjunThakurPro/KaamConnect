@@ -1,0 +1,12 @@
+{
+  "name": "kaam-connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter structure for the Kaam Connect local services marketplace.",
+  "type": "module",
+  "scripts": {
+    "dev": "python tools/python/server.py",
+    "build": "node tools/build-production.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}

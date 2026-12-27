@@ -1,0 +1,7 @@
+export function renderCustomerNavbar(name) {
+  const host = document.querySelector("#customer-navbar");
+  if (!host) return;
+  host.innerHTML = `<button class="customer-menu-button" id="customer-menu-button" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button class="customer-location" type="button" id="customer-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mathura, Uttar Pradesh</span></button><div class="customer-nav-actions"><div class="language-switcher"><button type="button" data-language="en">English</button>  <button type="button" data-language="hi">हिन्दी</button></div><button class="notification-bell" type="button" aria-label="Notifications" onclick="location.href='notifications.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span id="notification-count" hidden>0</span></button><a class="customer-user" href="profile.html"><span class="customer-avatar">${String(name||"C").charAt(0).toUpperCase()}</span><span class="customer-name"></span></a></div>`;
+  host.querySelector(".customer-name").textContent = name || "Customer";
+  host.querySelector("#customer-menu-button").addEventListener("click", () => document.querySelector(".customer-shell")?.classList.toggle("menu-open"));
+}

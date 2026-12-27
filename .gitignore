@@ -1,0 +1,53 @@
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+credentials*.json
+service-account*.json
+secrets*.json
+secrets*.yaml
+secrets*.yml
+
+# Dependencies and package-manager caches
+node_modules/
+.netlify/
+.venv/
+venv/
+__pycache__/
+coverage/
+
+# Python and Java build output
+*.py[cod]
+*.class
+build/
+out/
+target/
+dist/
+
+# Logs and operating-system/editor files
+*.log
+logs/
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+
+# Database dumps and backups that may contain real user data
+*.sql.gz
+*.sql.zip
+*.dump
+*.backup
+*.bak
+*.db
+*.sqlite
+*.sqlite3
